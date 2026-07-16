@@ -1,0 +1,90 @@
+/* South Coast Bank — design tokens & base styles */
+:root {
+  --ink: #12333A;
+  --muted: #5B7378;
+  --teal: #0A6E6E;
+  --teal-dark: #084B4F;
+  --deep: #063B40;
+  --deep-2: #052E33;
+  --aqua: #35C4B5;
+  --gold: #FFC845;
+  --gold-dark: #F5BC33;
+  --bg: #F1F5F4;
+  --card: #FFFFFF;
+  --border-card: rgba(18, 51, 58, 0.08);
+  --border-row: rgba(18, 51, 58, 0.05);
+  --border-input: #C7D4D6;
+  --pos: #1E7B4F;
+  --pos-tint: #E4F5EE;
+  --neg: #C4453C;
+  --neg-tint: #FDF3F2;
+  --shadow-hover: 0 3px 12px rgba(8, 75, 79, 0.08);
+  --shadow-card: 0 10px 26px rgba(8, 75, 79, 0.28);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Figtree', system-ui, sans-serif;
+}
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+input, select, button { font-family: 'Figtree', system-ui, sans-serif; }
+input:focus, select:focus { outline: 2px solid var(--aqua); outline-offset: 1px; }
+button { cursor: pointer; }
+
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.page { animation: fadeUp 0.3s ease; }
+
+/* Inputs */
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.field input, .field select {
+  padding: 13px 14px; border: 1.5px solid var(--border-input); border-radius: 10px;
+  font-size: 15px; background: #fff; width: 100%;
+}
+
+/* Buttons */
+.btn-primary {
+  padding: 14px; border: none; border-radius: 10px; background: var(--teal);
+  color: #fff; font-size: 15.5px; font-weight: 700;
+}
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-outline {
+  padding: 10px 16px; border: 1.5px solid var(--border-input); border-radius: 99px;
+  background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 700;
+}
+.btn-outline:hover { border-color: var(--teal); }
+.chip {
+  padding: 9px 15px; border: none; border-radius: 99px;
+  font-size: 13px; font-weight: 700; background: #fff; color: var(--ink);
+}
+.chip.active { background: var(--teal); color: #fff; }
+
+/* Cards & lists */
+.card { background: var(--card); border: 1px solid var(--border-card); border-radius: 16px; }
+.card-header {
+  margin: 0; padding: 14px 18px; font-size: 13px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid rgba(18, 51, 58, 0.06);
+}
+.row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--border-row); }
+.row-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 15px 18px; border: none; border-bottom: 1px solid var(--border-row);
+  background: #fff; font-size: 14.5px; font-weight: 600; text-align: left; color: var(--ink);
+}
+.row-btn:hover { background: #F7FAFA; }
+.row-btn:last-child { border-bottom: none; }
+
+/* Switch */
+.switch { width: 48px; height: 28px; flex: none; border: none; border-radius: 99px; background: var(--border-input); padding: 3px; display: flex; }
+.switch.on { background: var(--teal); }
+.switch .knob { width: 22px; height: 22px; border-radius: 50%; background: #fff; transform: translateX(0); transition: transform 0.18s ease; }
+.switch.on .knob { transform: translateX(20px); }
+
+/* Skeleton loading */
+@keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+.skeleton { background: rgba(18, 51, 58, 0.07); border-radius: 8px; animation: pulse 1.4s ease infinite; }
